@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Love Nest - Agence Matrimoniale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #9C3D54;
+            --primary-dark: #8A354A;
+            --secondary: #C9A66B;
+            --background: #FBF6F3;
+            --text: #3A2E32;
+            --success: #7A9471;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            padding-top: 64px;
+            padding-bottom: 80px;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 0 16px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .lang-switch {
+            display: flex;
+            background: white;
+            border-radius: 100px;
+            padding: 3px;
+            border: 1px solid #E5E0DD;
+            gap: 2px;
+        }
+        .lang-btn {
+            padding: 4px 12px;
+            border-radius: 100px;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-weight: 600;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+            padding: 14px 24px;
+            border-radius: 16px;
+            font-weight: 600;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+        }
+        .input-field {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #E5E0DD;
+            border-radius: 16px;
+            font-size: 16px;
+            background: white;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-success { background: var(--success); color: white; }
+        .tier-card {
+            border: 2px solid #F0EBE8;
+            border-radius: 20px;
+            padding: 20px;
+            background: white;
+            position: relative;
+        }
+        .tier-card.popular {
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, #FDF8F3, #FFFBF5);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -10px;
+            right: 16px;
+            background: var(--secondary);
+            color: white;
+            font-size: 11px;
+            padding: 2px 14px;
+            border-radius: 100px;
+            font-weight: 600;
+        }
+        .tier-card .price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        .tier-card ul {
+            list-style: none;
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text);
+            opacity: 0.8;
+        }
+        .tier-card ul li { padding: 4px 0; }
+        .tier-card ul li::before { content: "✓ "; color: var(--success); font-weight: 700; }
+        .hero {
+            background: linear-gradient(135deg, #FDF6F8 0%, #FFFBF5 100%);
+            padding: 40px 16px 48px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+        .text-center { text-align: center; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .grid-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .gap-2 { gap: 16px; }
+        .mt-2 { margin-top: 16px; }
+        .mt-3 { margin-top: 24px; }
+        .mt-4 { margin-top: 32px; }
+        .w-full { width: 100%; }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white;
+            border-radius: 24px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px 24px;
+        }
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #F0EBE8;
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 0 env(safe-area-inset-bottom);
+            z-index: 1000;
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1px;
+            border: none;
+            background: none;
+            font-size: 10px;
+            color: #999;
+            cursor: pointer;
+            padding: 4px 12px;
+        }
+        .tab-item .icon { font-size: 22px; }
+        .tab-item.active { color: var(--primary); }
+        @media (min-width: 768px) {
+            .grid-4 { grid-template-columns: repeat(4, 1fr); }
+            .hero h1 { font-size: 48px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <a href="#" class="logo">❤️ Love Nest</a>
+    <div style="display:flex;align-items:center;gap:10px;">
+        <div class="lang-switch">
+            <button class="lang-btn active" onclick="switchLang('fr')">FR</button>
+            <button class="lang-btn" onclick="switchLang('en')">EN</button>
+        </div>
+        <button onclick="openModal('signupModal')" class="btn-primary" style="padding:8px 16px;font-size:13px;width:auto;">S'inscrire</button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <span class="badge badge-success">✨ 8 452 couples formés</span>
+    <h1 id="heroTitle">Trouvez l'amour,<br>pas une aventure</h1>
+    <p style="font-size:17px;color:var(--text);opacity:0.7;max-width:400px;margin:12px auto 0;">Love Nest est une agence matrimoniale qui met l'humain au cœur de chaque rencontre.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:13px;color:var(--text);opacity:0.6;margin-top:12px;">
+        <span>⭐ 4.9/5 (2 341 avis)</span><span>•</span><span>🔒 100% sécurisé</span><span>•</span><span>🇫🇷🇬🇧 Bilingue</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:360px;margin:24px auto 0;">
+        <button onclick="openModal('signupModal')" class="btn-primary">❤️ Créer mon profil gratuit</button>
+        <button onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})" class="btn-outline">Voir les offres</button>
+    </div>
+    <p style="font-size:13px;color:var(--text);opacity:0.4;margin-top:16px;">🔒 Aucun paiement en ligne. Un conseiller vous contacte.</p>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section style="padding:48px 16px;max-width:1200px;margin:0 auto;">
+    <h2 class="text-center" style="font-size:28px;">Comment ça marche ?</h2>
+    <p class="text-center" style="color:var(--text);opacity:0.6;">4 étapes simples pour trouver l'amour</p>
+    <div class="grid-4" style="margin-top:24px;">
+        <div class="card text-center"><div style="font-size:40px;">📝</div><h3 style="font-size:18px;">Profil</h3><p style="font-size:14px;color:var(--text);opacity:0.6;">Créez votre présentation</p></div>
+        <div class="card text-center"><div style="font-size:40px;">🧠</div><h3 style="font-size:18px;">Quiz</h3><p style="font-size:14px;color:var(--text);opacity:0.6;">Questionnaire de compatibilité</p></div>
+        <div class="card text-center"><div style="font-size:40px;">❤️</div><h3 style="font-size:18px;">Match</h3><p style="font-size:14px;color:var(--text);opacity:0.6;">Suggestions personnalisées</p></div>
+        <div class="card text-center"><div style="font-size:40px;">💬</div><h3 style="font-size:18px;">Rencontre</h3><p style="font-size:14px;color:var(--text);opacity:0.6;">Messagerie sécurisée</p></div>
+    </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section style="padding:48px 16px;background:#FDF6F8;">
+    <div style="max-width:1200px;margin:0 auto;">
+        <h2 class="text-center" style="font-size:28px;">Ils nous ont fait confiance</h2>
+        <div class="grid-4" style="margin-top:24px;">
+            <div class="card"><div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;">S</div><div><div style="font-weight:600;">Sophie, 34 ans</div><div style="font-size:13px;color:var(--text);opacity:0.5;">Paris</div><div style="color:var(--secondary);font-size:14px;">⭐ ⭐ ⭐ ⭐ ⭐</div></div></div><p style="font-size:14px;color:var(--text);opacity:0.7;font-style:italic;margin-top:12px;">"J'avais peur des arnaques en ligne. 3 mois plus tard, je suis en couple."</p></div>
+            <div class="card"><div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;">T</div><div><div style="font-weight:600;">Thomas, 42 ans</div><div style="font-size:13px;color:var(--text);opacity:0.5;">Lyon</div><div style="color:var(--secondary);font-size:14px;">⭐ ⭐ ⭐ ⭐ ⭐</div></div></div><p style="font-size:14px;color:var(--text);opacity:0.7;font-style:italic;margin-top:12px;">"Love Nest m'a redonné confiance. L'accompagnement humain fait la différence."</p></div>
+            <div class="card"><div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;">M</div><div><div style="font-weight:600;">Marie, 29 ans</div><div style="font-size:13px;color:var(--text);opacity:0.5;">Bordeaux</div><div style="color:var(--secondary);font-size:14px;">⭐ ⭐ ⭐ ⭐</div></div></div><p style="font-size:14px;color:var(--text);opacity:0.7;font-style:italic;margin-top:12px;">"Une vraie agence, pas un site de rencontres. On vous écoute vraiment."</p></div>
+            <div class="card"><div style="display:flex;align-items:center;gap:12px;"><div style="width:48px;height:48px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;">A</div><div><div style="font-weight:600;">Alex, 38 ans</div><div style="font-size:13px;color:var(--text);opacity:0.5;">Marseille</div><div style="color:var(--secondary);font-size:14px;">⭐ ⭐ ⭐ ⭐ ⭐</div></div></div><p style="font-size:14px;color:var(--text);opacity:0.7;font-style:italic;margin-top:12px;">"J'ai rencontré ma femme grâce à Love Nest. L'IA de matching est impressionnante."</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- TARIFS -->
+<section id="pricing" style="padding:48px 16px;max-width:1200px;margin:0 auto;">
+    <div class="text-center"><span class="badge badge-success">💰</span><h2 style="font-size:28px;">Nos formules d'accompagnement</h2><p style="color:var(--text);opacity:0.6;max-width:500px;margin:8px auto 0;">Chez Love Nest, nous ne prenons <strong>aucun paiement en ligne</strong>. Un conseiller vous contacte.</p></div>
+    <div class="grid-4" style="margin-top:24px;">
+        <div class="tier-card"><div style="font-size:28px;">🌱</div><h3 style="font-size:20px;">Découverte</h3><div class="price">Gratuit</div><ul><li>Profil complet</li><li>Quiz compatibilité</li><li>1 suggestion/jour</li></ul><button onclick="openQuoteForm('Découverte')" class="btn-outline" style="margin-top:16px;">Demander un devis</button></div>
+        <div class="tier-card popular"><span class="popular-badge">⭐ Populaire</span><div style="font-size:28px;">⭐</div><h3 style="font-size:20px;">Standard</h3><div class="price">29€ <small>/mois</small></div><ul><li>✓ Tout Découverte</li><li>✓ 5 suggestions/jour</li><li>✓ Messagerie limitée</li><li>✓ Accès événements</li></ul><button onclick="openQuoteForm('Standard')" class="btn-secondary" style="margin-top:16px;">Demander un devis</button></div>
+        <div class="tier-card"><div style="font-size:28px;">🌟</div><h3 style="font-size:20px;">Premium</h3><div class="price">49€ <small>/mois</small></div><ul><li>✓ Tout Standard</li><li>✓ Suggestions illimitées</li><li>✓ Messagerie illimitée</li><li>✓ Mise en avant profil</li><li>✓ Badge Premium</li></ul><button onclick="openQuoteForm('Premium')" class="btn-primary" style="margin-top:16px;">Demander un devis</button></div>
+        <div class="tier-card"><div style="font-size:28px;">👑</div><h3 style="font-size:20px;">VIP</h3><div class="price">99€ <small>/mois</small></div><ul><li>✓ Tout Premium</li><li>✓ Coaching personnalisé</li><li>✓ Priorité de matching</li><li>✓ Soirées VIP</li><li>✓ Conseiller dédié</li></ul><button onclick="openQuoteForm('VIP')" class="btn-primary" style="margin-top:16px;">Demander un devis</button></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:24px;font-size:14px;color:var(--text);opacity:0.6;"><span>✅ Remboursement garanti</span><span>🏛️ Agence certifiée</span><span>🔒 Aucun paiement en ligne</span><span>📋 Devis personnalisé</span></div>
+</section>
+
+<!-- FORMULAIRE DE DEVIS -->
+<section style="padding:48px 16px;background:#FDF6F8;">
+    <div style="max-width:560px;margin:0 auto;">
+        <div class="card" style="border:2px solid var(--secondary);padding:28px 24px;">
+            <h2 class="text-center" style="font-size:24px;">📋 Demande de devis</h2>
+            <p class="text-center" style="font-size:14px;color:var(--text);opacity:0.6;">Un conseiller vous contactera dans les 24h</p>
+            <form id="quoteForm" onsubmit="submitQuote(event)" style="margin-top:20px;">
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:14px;font-weight:500;">Civilité</label>
+                    <div style="display:flex;gap:8px;margin-top:4px;">
+                        <button type="button" class="civ-btn" onclick="selectCivility(this,'madam')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">👩 Madame</button>
+                        <button type="button" class="civ-btn" onclick="selectCivility(this,'mister')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">👨 Monsieur</button>
+                        <button type="button" class="civ-btn" onclick="selectCivility(this,'nonbinary')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">⚧ Non-binaire</button>
+                    </div>
+                    <input type="hidden" id="civility" value="madam">
+                </div>
+                <div class="grid-2" style="margin-bottom:16px;">
+                    <div><label style="font-size:14px;font-weight:500;">Prénom</label><input type="text" id="firstName" class="input-field" placeholder="Marie" required style="margin-top:4px;"></div>
+                    <div><label style="font-size:14px;font-weight:500;">Nom</label><input type="text" id="lastName" class="input-field" placeholder="Dupont" required style="margin-top:4px;"></div>
+                </div>
+                <div style="margin-bottom:16px;"><label style="font-size:14px;font-weight:500;">Email</label><input type="email" id="email" class="input-field" placeholder="marie.dupont@email.com" required style="margin-top:4px;"></div>
+                <div style="margin-bottom:16px;"><label style="font-size:14px;font-weight:500;">Téléphone</label><input type="tel" id="phone" class="input-field" placeholder="06 XX XX XX XX" required style="margin-top:4px;"></div>
+                <div style="margin-bottom:16px;"><label style="font-size:14px;font-weight:500;">Ville</label><input type="text" id="city" class="input-field" placeholder="Paris" required style="margin-top:4px;"></div>
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:14px;font-weight:500;">Palier souhaité</label>
+                    <select id="tier" class="input-field" style="margin-top:4px;">
+                        <option value="Découverte">Découverte</option><option value="Standard">Standard</option>
+                        <option value="Premium" selected>Premium</option><option value="VIP">VIP</option>
+                        <option value="Pas encore décidé">Pas encore décidé</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:14px;font-weight:500;">Langue de contact</label>
+                    <select id="language" class="input-field" style="margin-top:4px;">
+                        <option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option>
+                    </select>
+                </div>
+                <div style="margin-bottom:16px;"><label style="font-size:14px;font-weight:500;">Message (optionnel)</label><textarea id="message" rows="3" class="input-field" placeholder="Je cherche une relation sérieuse..." style="margin-top:4px;resize:vertical;"></textarea></div>
+                <div style="margin-bottom:16px;">
+                    <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text);opacity:0.7;cursor:pointer;">
+                        <input type="checkbox" id="consentContact" required style="margin-top:3px;width:18px;height:18px;accent-color:var(--primary);">
+                        J'accepte d'être contacté(e) par un conseiller Love Nest
+                    </label>
+                    <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text);opacity:0.7;cursor:pointer;margin-top:8px;">
+                        <input type="checkbox" id="consentData" required style="margin-top:3px;width:18px;height:18px;accent-color:var(--primary);">
+                        J'ai lu et j'accepte la politique de confidentialité
+                    </label>
+                </div>
+                <button type="submit" class="btn-primary">📤 Envoyer ma demande</button>
+                <p style="text-align:center;font-size:12px;color:var(--text);opacity:0.4;margin-top:12px;">🔒 Vos données sont protégées. Aucun paiement n'est demandé ici.</p>
+            </form>
+            <div id="quoteSuccess" class="hidden" style="text-align:center;padding:20px 0;">
+                <div style="font-size:48px;">✅</div>
+                <h3 style="font-size:20px;color:var(--success);">Demande envoyée !</h3>
+                <p style="color:var(--text);opacity:0.6;">Un conseiller vous contactera sous 24h.</p>
+                <button onclick="resetQuoteForm()" class="btn-outline" style="margin-top:16px;">Nouvelle demande</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MODAL INSCRIPTION -->
+<div class="modal-overlay" id="signupModal">
+    <div class="modal">
+        <button onclick="closeModal('signupModal')" style="float:right;background:none;border:none;font-size:24px;color:#999;cursor:pointer;">✕</button>
+        <h2 style="font-size:24px;">✨ Rejoignez Love Nest</h2>
+        <p style="font-size:14px;color:var(--text);opacity:0.6;">Créez votre profil gratuitement en quelques minutes.</p>
+        <form onsubmit="submitSignup(event)" style="margin-top:20px;">
+            <div style="margin-bottom:14px;"><label style="font-size:14px;font-weight:500;">Email</label><input type="email" id="signupEmail" class="input-field" placeholder="marie@email.com" required style="margin-top:4px;"></div>
+            <div style="margin-bottom:14px;"><label style="font-size:14px;font-weight:500;">Mot de passe</label><input type="password" id="signupPassword" class="input-field" placeholder="••••••••" minlength="8" required style="margin-top:4px;"></div>
+            <div class="grid-2" style="margin-bottom:14px;">
+                <div><label style="font-size:14px;font-weight:500;">Prénom</label><input type="text" id="signupFirstName" class="input-field" placeholder="Marie" required style="margin-top:4px;"></div>
+                <div><label style="font-size:14px;font-weight:500;">Nom</label><input type="text" id="signupLastName" class="input-field" placeholder="Dupont" required style="margin-top:4px;"></div>
+            </div>
+            <div style="margin-bottom:14px;"><label style="font-size:14px;font-weight:500;">Date de naissance</label><input type="date" id="signupBirthDate" class="input-field" required style="margin-top:4px;"></div>
+            <div style="margin-bottom:14px;">
+                <label style="font-size:14px;font-weight:500;">Genre</label>
+                <div style="display:flex;gap:8px;margin-top:4px;">
+                    <button type="button" class="gender-btn" onclick="selectGender(this,'woman')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">👩 Femme</button>
+                    <button type="button" class="gender-btn" onclick="selectGender(this,'man')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">👨 Homme</button>
+                    <button type="button" class="gender-btn" onclick="selectGender(this,'nonbinary')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">⚧ Non-binaire</button>
+                </div>
+                <input type="hidden" id="signupGender" value="woman">
+            </div>
+            <div style="margin-bottom:14px;">
+                <label style="font-size:14px;font-weight:500;">Je recherche</label>
+                <div style="display:flex;gap:8px;margin-top:4px;">
+                    <button type="button" class="looking-btn" onclick="selectLooking(this,'woman')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">👩 Femme</button>
+                    <button type="button" class="looking-btn" onclick="selectLooking(this,'man')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">👨 Homme</button>
+                    <button type="button" class="looking-btn" onclick="selectLooking(this,'both')" style="flex:1;padding:10px;border-radius:12px;border:2px solid #E5E0DD;background:white;font-size:14px;cursor:pointer;">❤️ Les deux</button>
+                </div>
+                <input type="hidden" id="signupLookingFor" value="man">
+            </div>
+            <div style="margin-bottom:14px;">
+                <label style="font-size:14px;font-weight:500;">Langue préférée</label>
+                <select id="signupLanguage" class="input-field" style="margin-top:4px;">
+                    <option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option>
+                </select>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text);opacity:0.7;cursor:pointer;margin-bottom:16px;">
+                <input type="checkbox" id="signupConsent" required style="margin-top:3px;width:18px;height:18px;accent-color:var(--primary);">
+                J'accepte les conditions générales d'utilisation
+            </label>
+            <button type="submit" class="btn-primary">❤️ Créer mon compte</button>
+        </form>
+        <p style="text-align:center;font-size:13px;color:var(--text);opacity:0.5;margin-top:16px;">🔒 Données sécurisées • ✅ Aucun paiement en ligne • 📋 RGPD conforme</p>
+    </div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar">
+    <button class="tab-item active" onclick="scrollToTop()"><span class="icon">🏠</span>Accueil</button>
+    <button class="tab-item" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})"><span class="icon">💰</span>Tarifs</button>
+    <button class="tab-item" onclick="openModal('signupModal')"><span class="icon">❤️</span>S'inscrire</button>
+    <button class="tab-item" onclick="document.querySelector('.hero').scrollIntoView({behavior:'smooth'})"><span class="icon">💬</span>Contact</button>
+</div>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+// Langue
+function switchLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    if (lang === 'en') {
+        document.getElementById('heroTitle').innerHTML = 'Find love,<br>not an adventure';
+        document.getElementById('heroSub').textContent = 'Love Nest is a matchmaking agency that puts people at the heart of every connection.';
+    } else {
+        document.getElementById('heroTitle').innerHTML = 'Trouvez l\'amour,<br>pas une aventure';
+        document.getElementById('heroSub').textContent = 'Love Nest est une agence matrimoniale qui met l\'humain au cœur de chaque rencontre.';
+    }
+}
+
+// Modal
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function scrollToTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+
+// Civilité
+function selectCivility(btn, val) {
+    document.querySelectorAll('.civ-btn').forEach(b => b.style.borderColor = '#E5E0DD');
+    btn.style.border
